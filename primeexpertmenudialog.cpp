@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <iostream>
+#include <stdexcept>
 
 #include "primeexpert.h"
 
@@ -18,8 +19,16 @@ int ribi::PrimeExpertMenuDialog::ExecuteSpecific(const std::vector<std::string>&
   std::cout << std::boolalpha;
   for (int i{1}; i!=argc; ++i)
   {
-    const int value{std::stoi(argv[i])};
-    std::cout << value << ": " << p.IsPrime(value) << '\n';
+    try
+    {
+      const int value{std::stoi(argv[i])};
+      std::cout << value << ": " << p.IsPrime(value) << '\n';
+    }
+    catch (const std::logic_error&)
+    {
+      std::cout << "Please supply whole numbers only, '" << argv[i] << "' is not\n";
+      return 1;
+    }
   }
   return 0;
 }
